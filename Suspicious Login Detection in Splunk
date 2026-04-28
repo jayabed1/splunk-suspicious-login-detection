@@ -1,0 +1,92 @@
+README.md
+
+Project: Suspicious Login Detection in Splunk
+Note: All data used in this project is synthetic and created for educational purposes. 
+No real user or organizational data is included.
+________________________________________
+The focus is identifying:
+•	Multiple failed login attempts 
+•	Failed logins followed by a successful login 
+•	Logins from unusual countries 
+•	Potential account compromise patterns 
+SOC workflow:
+logs → detection → investigation → JIRA ticket → response
+________________________________________
+Sample Data
+Authentication logs include:
+•	Username 
+•	Source IP 
+•	Country 
+•	Login result (success/failure) 
+Example scenario:
+•	5 failed login attempts 
+•	Followed by 1 successful login 
+•	From the same IP and country 
+This simulates a possible brute force or credential compromise.
+________________________________________
+Detection Logic
+1. Multiple Failed Logins
+ 
+ Detects repeated failed login attempts from the same source. 
+2. Failed Logins Followed by Success
+  
+Detects when an attacker may have guessed the password.
+3. Time-Based Detection (Stronger Signal)
+ 
+ Focuses on activity happening within a short time window.
+4.Unusual Country Detection
+ 
+Highlights logins from unexpected locations.
+________________________________________
+Alert Summary
+Alert Name: Suspicious Login Activity
+Severity: Medium to High
+Triggers when:
+•	Same user 
+•	Same IP 
+•	5+ failed attempts 
+•	At least 1 successful login 
+•	Within 10 minutes 
+________________________________________
+Investigation Approach
+When the alert triggers:
+1. Validate the Alert
+•	Confirm failed attempts followed by success 
+2. Review the User
+•	Normal login behavior 
+•	Recent password resets 
+3. Check Source IP
+•	Reputation (VirusTotal, AbuseIPDB) 
+•	VPN or proxy usage 
+4. Analyze Location
+•	Expected country or not 
+•	Any travel or remote access 
+5. Review Post-Login Activity
+•	File access 
+•	Privilege changes 
+•	MFA updates 
+•	Lateral movement attempts 
+________________________________________
+Example Finding
+•	5 failed login attempts 
+•	1 successful login 
+•	Same IP address 
+•	Foreign country (Russia) 
+•	Activity within 10 minutes 
+Assessment:
+Likely brute force or credential compromise attempt
+________________________________________
+Analyst Decision
+True Positive - Suspicious Authentication Activity
+________________________________________
+Recommended Actions
+•	Force password reset 
+•	Revoke active sessions 
+•	Review MFA configuration 
+•	Monitor account activity 
+•	Block IP if confirmed malicious 
+•	Escalate if further suspicious behavior is found 
+________________________________________
+In Review:
+I built a Splunk project to detect suspicious login activity, specifically multiple failed logins followed by a successful login within a short time window. This is a common indicator of brute force or credential compromise.
+I created sample logs, wrote SPL queries, built detection logic, and documented the investigation process and response actions. The goal was to simulate how a SOC analyst actually works from alert to resolution.
