@@ -1,6 +1,7 @@
 README.md
 
 Project: Suspicious Login Detection in Splunk
+
 Note: All data used in this project is synthetic and created for educational purposes. 
 No real user or organizational data is included.
 ________________________________________
@@ -26,6 +27,7 @@ This simulates a possible brute force or credential compromise.
 ________________________________________
 Detection Logic
 1. Multiple Failed Logins
+![Multiple Failed Logins](./Mult%20Failed%20Logins.png)
  
  Detects repeated failed login attempts from the same source. 
 2. Failed Logins Followed by Success
